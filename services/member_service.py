@@ -103,3 +103,39 @@ def get_tasks_of_member(project_id: str, member_name: str):
     logging.info(f"📝 Member’s task titles: {task_titles}")
 
     return task_titles
+
+def get_members_of_task(project_id: str, task_title: str):
+    """
+    Lấy danh sách thành viên được assign cho task có tên cụ thể trong project.
+    """
+    # 1️⃣ Tìm taskId theo taskTitle
+    task_query = (
+        db.collection("tasks")
+        .where("projectId", "==", project_id)
+        .where("taskTitle", "==", task_title)
+        .limit(1)
+        .get()
+    )
+
+    if not task_query:
+        return []
+
+    task_id = task_query[0].to_dict().get("taskId")
+
+    # 2️⃣ Lấy danh sách assignedMembers theo taskId
+    assigned_query = (
+        db.collection("assignedMembers")
+        .where("taskId", "==", task_id)
+        .stream()
+    )
+
+    member_ids = [a.to_dict().get("memberId") for a in assigned_query if a.to_dict().get("memberId")]
+
+    if not member_ids:
+        return []
+
+    # 3️⃣ Lấy tên các user tương ứng
+    users_query = db.collection("users").where("userId", "in", member_ids).stream()
+    member_names = [u.to_dict().get("username", "Unknown") for u in users_query]
+
+    return member_names

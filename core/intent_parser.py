@@ -3,7 +3,7 @@ import pickle
 from core.keyword_rules import match_by_regex
 import re
 
-MODEL_PATH = os.path.join(os.path.dirname(__file__), "intent_model.pkl")
+MODEL_PATH = os.path.join(os.path.dirname(__file__), "core", "intent_model.pkl")
 
 def extract_member_stats_type(message: str):
     msg = message.lower()

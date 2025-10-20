@@ -65,15 +65,81 @@ INTENT_KEYWORDS = {
         r"\bcompletion\s+speed\b",
         r"\bprogress\s+(this\s+week|compared\s+to\s+last\s+week)\b",
         r"\bhow\s+many\s+tasks\s+(this\s+week|last\s+week)\b",
-         r"\b(velocity|tốc[\s\-]?độ)\b",
+        r"\b(velocity|tốc[\s\-]?độ)\b",
         r"\b(compare.*(progress|speed|velocity).*(week|last|trước))\b",
         r"\b(so sánh.*(tuần|week))\b",
         r"\b(how.*(fast|quick|speed).*(team|project))\b",
         r"\b(hiệu[\s\-]?suất|performance|efficiency)\b"
     ],
+    "GET_ALL_TASKS": [
+        # Tiếng Anh
+        r"\b(all\s+tasks?)\b",
+        r"\b(list|show|give)\s+(me\s+)?(all\s+)?tasks?\b",
+        r"\b(what\s+(are|is)\s+(the\s+)?tasks?)\b",
+        r"\b(tasks?\s+(in|of)\s+(project|this\s+project))\b",
+
+        # Tiếng Việt
+        r"\b(tất\s*cả|toàn\s*bộ)\s+(task|công\s*việc)\b",
+        r"\bliệt\s*kê\s+(tất\s*cả\s*)?(task|công\s*việc)\b",
+        r"\bcác\s+(task|công\s*việc)\s*(trong|của)?\s*(dự\s*án|project)?\b",
+    ],
+    "GET_TASK_DETAIL": [
+        # English
+        r"\b(tell\s+me\s+about\s+task)\b",
+        r"\b(show\s+(me\s+)?(details|information)\s+(of|about)\s+task)\b",
+        r"\b(what\s+is\s+task\s+\w+\s+about)\b",
+        r"\b(describe\s+task)\b",
+        r"\b(task\s+\w+\s+(details|description))\b",
+
+        # Vietnamese
+        r"\b(cho\s+tôi\s+biết|nói\s+về|mô\s+tả)\s+(task|công\s+việc)\b",
+        r"\b(thông\s+tin\s+(về|của)\s+(task|công\s+việc))\b",
+    ],
+    "GET_TASK_INCOMPLETE": [
+        r"\b(incomplete\s+tasks?)\b",
+        r"\b(tasks?\s+not\s+(done|completed))\b",
+        r"\b(pending\s+tasks?)\b",
+        r"\b(tasks?\s+chưa\s+(xong|hoàn\s+thành))\b",
+    ],
+    # "CREATE_TASK": [
+    #     r"\b(create|add|make|new)\s+(task|mission|todo)\b",
+    #     r"\btạo\s+(một\s+)?(task|công\s+việc)\b",
+    # ],
     "CREATE_TASK": [
-        r"\b(create|add|make|new)\s+(task|mission|todo)\b",
-        r"\btạo\s+(một\s+)?(task|công\s+việc)\b",
+        # chỉ match "task" hoặc "mission" — KHÔNG match "todo"
+        r"\b(create|add|make|new)\s+(task|mission)\b(?!\s*(todo|subtask))",
+        r"\btạo\s+(một\s+)?(task|công\s+việc)\b(?!\s*(nhỏ|con|todo))",
+    ],
+    # "DELETE_TASK": [
+    #     r"\b(delete|remove|erase|discard)\s+(task|todo|mission)\b",
+    #     r"\bxóa\s+(task|công\s+việc)\b",
+    # ],
+    "DELETE_TASK": [
+        # chỉ match khi KHÔNG có "todo" hoặc "subtask" sau đó
+        r"\b(delete|remove|erase|discard)\s+(task|mission)\b(?!\s*(todo|subtask))",
+        r"\bxóa\s+(task|công\s*việc)\b(?!\s*(nhỏ|con|todo))",
+    ],
+    # "UPDATE_TASK_TITLE": [
+    #     r"\b(update|change|modify|edit)\s+(task|todo|mission)\b",
+    #     r"\bcập\s*nhật\s+(task|công\s*việc)\b",
+    # ],
+    "UPDATE_TASK_TITLE": [
+        # chỉ match khi có "title" hoặc "name"
+        r"\b(update|change|modify|edit)\s+(task|todo|mission)\s+.*\b(title|name)\b",
+        r"\bcập\s*nhật\s+(task|công\s*việc)\s+.*\b(tiêu\s*đề|tên)\b",
+    ],
+    "UPDATE_TASK_DESCRIPTION": [
+        # match khi có "description" hoặc "desc"
+        r"\b(update|change|modify|edit)\s+(task|todo|mission)\s+.*\b(description|desc)\b",
+        r"\bcập\s*nhật\s+(task|công\s*việc)\s+.*\b(mô\s*tả|description)\b",
+    ],
+    "ADD_TODO": [
+        r"\b(add|create|make|new)\s+(todo|subtask)\b",
+        r"\btạo\s+(một\s+)?(todo|việc\s+nhỏ|việc\s+con)\b",
+    ],
+    "DELETE_TODO": [
+        r"\b(delete|remove|discard|erase)\s+(todo|subtask)\b",
+        r"\bxóa\s+(todo|việc\s+nhỏ|việc\s+con)\b",
     ],
 }
 

@@ -69,13 +69,66 @@ samples = [
     ("is the team faster than last week", "GET_TEAM_VELOCITY"),
     ("how efficient are we this week", "GET_TEAM_VELOCITY"),
 
+     # GET_ALL_TASKS
+    ("all tasks", "GET_ALL_TASKS"),
+    ("show all tasks", "GET_ALL_TASKS"),
+    ("list all tasks", "GET_ALL_TASKS"),
+    ("what are the tasks in this project", "GET_ALL_TASKS"),
+    ("show me all tasks in project", "GET_ALL_TASKS"),
+    ("liệt kê tất cả công việc trong dự án", "GET_ALL_TASKS"),
+    ("các task trong dự án này", "GET_ALL_TASKS"),
+    ("toàn bộ task trong project", "GET_ALL_TASKS"),
+
+    # GET_TASK_INCOMPLETE
+    ("show pending tasks", "GET_TASK_INCOMPLETE"),
+    ("list tasks not completed", "GET_TASK_INCOMPLETE"),
+    ("which tasks are not done", "GET_TASK_INCOMPLETE"),
+    ("incomplete tasks", "GET_TASK_INCOMPLETE"),
+    ("list incomplete tasks", "GET_TASK_INCOMPLETE"),
+    ("show tasks that are not done", "GET_TASK_INCOMPLETE"),
+    ("show me incomplete tasks", "GET_TASK_INCOMPLETE"),
+    ("liệt kê task chưa hoàn thành", "GET_TASK_INCOMPLETE"),
+    ("những công việc chưa xong", "GET_TASK_INCOMPLETE"),
+    ("task chưa complete", "GET_TASK_INCOMPLETE"),
+    ("công việc đang dang dở", "GET_TASK_INCOMPLETE"),
+
+    # GET_TASK_MEMBERS
+    ("who responsible for task siuu", "GET_TASK_MEMBERS"),
+    ("who is assigned to task siuu", "GET_TASK_MEMBERS"),
+    ("who works on task siuu", "GET_TASK_MEMBERS"),
+    ("show members in task siuu", "GET_TASK_MEMBERS"),
+    ("ai đang làm task siuu", "GET_TASK_MEMBERS"),
+    ("thành viên nào phụ trách task siuu", "GET_TASK_MEMBERS"),
+
     # CREATE_TASK
     ("create a new task", "CREATE_TASK"),
     ("add a task", "CREATE_TASK"),
     # “Create a new task with title study description learn english due at 13:00 on 2025-10-20”
-    # “Create a new task with title study due at 13:00 on 2025-10-20”
-    # “Create a new task with title study english description practice speaking”
-    # “Add a task called prepare report about project results due at 18:30 on 2025-10-22”
+    # add a task named hmmm with description siuu due at 10:00 20-10-2025
+    # create a task called hmmm description siuu due on 20-10-2025 at 10:00
+    # make a task titled hmmm about siuu due 10:00 on 20-10-2025
+    # create task hmmm description siuu deadline 20-10-2025 10:00
+
+    # DELETE_TASK
+    ("delete task alo", "DELETE_TASK"),
+    ("remove task buy milk", "DELETE_TASK"),
+
+    # UPDATE_TASK_TITLE
+    ("update task alo title to alooo", "UPDATE_TASK_TITLE"),
+    ("change task buy milk title to purchase milk", "UPDATE_TASK_TITLE"),
+    ("cập nhật task học bài thành học tiếng anh", "UPDATE_TASK_TITLE"),
+
+    # UPDATE_TASK_DESCRIPTION
+    ("change task alo description to huhu", "UPDATE_TASK_DESCRIPTION"),
+    ("update task called buy milk description to remember to buy 2 liters", "UPDATE_TASK_DESCRIPTION"),
+
+    #ADD_TODO
+
+    # DELETE_TODO
+    ("delete todo first in task aloo", "DELETE_TODO"),
+    ("remove todo first from task aloo", "DELETE_TODO"),
+    ("xóa todo đầu tiên trong task aloo", "DELETE_TODO"),
+    ("delete subtask called review in task report", "DELETE_TODO"),
           
 ]
 

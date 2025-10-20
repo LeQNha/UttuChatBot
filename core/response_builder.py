@@ -36,6 +36,20 @@ def build_response(intent: str, data):
             return "No tasks are assigned to that member."
         return f"The member is responsible for: {', '.join(data)}."
     
+    if intent == "GET_ALL_TASKS":
+        if not data:
+            return "This project has no tasks yet."
+        names = [t.get("taskTitle", "Untitled") for t in data]
+        return "Here are all tasks in this project:\n" + "\n".join(f"- {name}" for name in names)
+    
+    if intent == "GET_TASK_DETAIL":
+        if not data:
+            return "I couldn’t find that task 🧐"
+        title = data.get("taskTitle", "Unknown")
+        desc = data.get("taskDescription", "No description provided")
+        status = data.get("taskStatus", "Unknown")
+        return f"Task **{title}**:\n📝 Description: {desc}\n📊 Status: {status}"
+
     elif intent == "GET_TEAM_VELOCITY":
         # data được trả về từ get_team_velocity(project_id)
         velocity = data.get("velocity", 0)
